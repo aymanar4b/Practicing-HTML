@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Style Clone Bot</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1>StyleClone</h1>
+                <p class="subtitle">WhatsApp Chat Bot</p>
+            </div>
+
+            <!-- Step 1: API Key -->
+            <div class="sidebar-section" id="api-section">
+                <h3>1. API Key</h3>
+                <div class="input-group">
+                    <input type="password" id="api-key" placeholder="sk-ant-..." autocomplete="off">
+                    <button onclick="setApiKey()" id="api-btn">Set</button>
+                </div>
+                <div class="status" id="api-status"></div>
+            </div>
+
+            <!-- Step 2: Upload Chat -->
+            <div class="sidebar-section" id="upload-section">
+                <h3>2. Upload Chat</h3>
+                <p class="hint">Export from WhatsApp: Chat → More → Export Chat → Without Media</p>
+                <div class="input-group">
+                    <input type="text" id="your-name" placeholder="Your name in chat">
+                </div>
+                <div class="input-group">
+                    <input type="text" id="other-name" placeholder="Other person (auto-detect)">
+                </div>
+                <div class="upload-area" id="upload-area">
+                    <input type="file" id="chat-file" accept=".txt,.zip" hidden>
+                    <div class="upload-content" onclick="document.getElementById('chat-file').click()">
+                        <div class="upload-icon">📄</div>
+                        <p>Click to upload .txt file</p>
+                        <p class="hint">or drag & drop</p>
+                    </div>
+                </div>
+                <button onclick="uploadChat()" id="upload-btn" class="btn-primary" disabled>Analyze Chat</button>
+                <div class="status" id="upload-status"></div>
+            </div>
+
+            <!-- Style Analysis -->
+            <div class="sidebar-section hidden" id="style-section">
+                <h3>Style Analysis</h3>
+                <div id="style-summary"></div>
+            </div>
+
+            <!-- Autonomous Mode -->
+            <div class="sidebar-section hidden" id="auto-section">
+                <h3>Autonomous Mode</h3>
+                <p class="hint">Bot auto-responds to incoming messages</p>
+                <div class="auto-controls">
+                    <label>Response delay:
+                        <select id="auto-delay">
+                            <option value="1">Instant (1s)</option>
+                            <option value="3" selected>Natural (3s)</option>
+                            <option value="5">Slow (5s)</option>
+                            <option value="10">Very slow (10s)</option>
+                        </select>
+                    </label>
+                    <button onclick="toggleAutoMode()" id="auto-btn" class="btn-auto">Start Auto Mode</button>
+                </div>
+                <div class="status" id="auto-status"></div>
+            </div>
+
+            <!-- Load Previous -->
+            <div class="sidebar-section">
+                <button onclick="loadProfile()" class="btn-secondary btn-small">Load Previous Profile</button>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <div class="chat-header">
+                <div class="chat-info">
+                    <h2 id="chat-title">Upload a chat to begin</h2>
+                    <span class="chat-status" id="chat-subtitle"></span>
+                </div>
+                <button onclick="resetChat()" class="btn-icon" title="New conversation">↻</button>
+            </div>
+
+            <div class="messages" id="messages">
+                <div class="welcome-message">
+                    <h2>Welcome to StyleClone</h2>
+                    <p>This bot learns exactly how you text from your WhatsApp chat exports.</p>
+                    <div class="steps">
+                        <div class="step">
+                            <span class="step-num">1</span>
+                            <span>Enter your Anthropic API key</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">2</span>
+                            <span>Export a WhatsApp chat (without media) and upload it</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">3</span>
+                            <span>Start chatting — the bot responds as you would</span>
+                        </div>
+                    </div>
+                    <p class="hint">The more chat history you provide, the better the bot mimics your style.</p>
+                </div>
+            </div>
+
+            <div class="input-area" id="input-area">
+                <div class="message-input-wrap">
+                    <textarea id="message-input" placeholder="Type a message as the other person..." rows="1"
+                        onkeydown="handleKeyDown(event)" disabled></textarea>
+                    <button onclick="sendMessage()" id="send-btn" disabled>Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
